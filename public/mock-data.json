@@ -1,0 +1,125 @@
+{
+  "user": {
+    "id": "user-123",
+    "name": "John Doe",
+    "email": "john@company.com",
+    "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=John"
+  },
+  "accounts": [
+    {
+      "id": "acc-google-1",
+      "userId": "user-123",
+      "platform": "google_ads",
+      "accountId": "GAD123456789",
+      "accountName": "Google Ads - Main Account",
+      "accountEmail": "ads@company.com",
+      "isActive": true,
+      "lastSyncAt": "2026-03-26T15:30:00Z",
+      "createdAt": "2026-02-15T10:00:00Z",
+      "updatedAt": "2026-03-26T15:30:00Z"
+    },
+    {
+      "id": "acc-meta-1",
+      "userId": "user-123",
+      "platform": "meta_ads",
+      "accountId": "META987654321",
+      "accountName": "Meta Ads - E-commerce",
+      "accountEmail": "ecommerce@company.com",
+      "isActive": true,
+      "lastSyncAt": "2026-03-26T15:25:00Z",
+      "createdAt": "2026-02-20T10:00:00Z",
+      "updatedAt": "2026-03-26T15:25:00Z"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp-1",
+      "connectedAccountId": "acc-google-1",
+      "campaignId": "CAM001",
+      "campaignName": "Summer Sale - Google Search",
+      "platform": "google_ads",
+      "status": "ENABLED",
+      "budget": 5000,
+      "startDate": "2026-03-01T00:00:00Z",
+      "endDate": null,
+      "createdAt": "2026-03-01T10:00:00Z",
+      "updatedAt": "2026-03-26T15:00:00Z"
+    },
+    {
+      "id": "camp-2",
+      "connectedAccountId": "acc-google-1",
+      "campaignId": "CAM002",
+      "campaignName": "Brand Awareness - Google Display",
+      "platform": "google_ads",
+      "status": "ENABLED",
+      "budget": 2500,
+      "startDate": "2026-02-15T00:00:00Z",
+      "endDate": null,
+      "createdAt": "2026-02-15T10:00:00Z",
+      "updatedAt": "2026-03-26T14:00:00Z"
+    },
+    {
+      "id": "camp-3",
+      "connectedAccountId": "acc-meta-1",
+      "campaignId": "MCAM001",
+      "campaignName": "Product Launch - Meta",
+      "platform": "meta_ads",
+      "status": "ENABLED",
+      "budget": 3000,
+      "startDate": "2026-03-10T00:00:00Z",
+      "endDate": null,
+      "createdAt": "2026-03-10T10:00:00Z",
+      "updatedAt": "2026-03-26T15:00:00Z"
+    },
+    {
+      "id": "camp-4",
+      "connectedAccountId": "acc-meta-1",
+      "campaignId": "MCAM002",
+      "campaignName": "Retargeting - Meta Dynamic",
+      "platform": "meta_ads",
+      "status": "PAUSED",
+      "budget": 2000,
+      "startDate": "2026-02-01T00:00:00Z",
+      "endDate": null,
+      "createdAt": "2026-02-01T10:00:00Z",
+      "updatedAt": "2026-03-26T10:00:00Z"
+    }
+  ],
+  "metrics": {
+    "camp-1": [
+      {
+        "date": "2026-03-19",
+        "impressions": 124500,
+        "clicks": 8932,
+        "conversions": 234,
+        "spend": 3420.5,
+        "ctr": 7.18,
+        "cpc": 0.38,
+        "cpa": 14.62,
+        "roas": 3.45
+      },
+      {
+        "date": "2026-03-20",
+        "impressions": 135200,
+        "clicks": 9876,
+        "conversions": 256,
+        "spend": 3650.75,
+        "ctr": 7.31,
+        "cpc": 0.37,
+        "cpa": 14.26,
+        "roas": 3.52
+      },
+      {
+        "date": "2026-03-21",
+        "impressions": 98900,
+        "clicks": 6543,
+        "conversions": 189,
+        "spend": 2890.25,
+        "ctr": 6.61,
+        "cpc": 0.44,
+        "cpa": 15.30,
+        "roas": 3.18
+      }
+    ]
+  }
+}

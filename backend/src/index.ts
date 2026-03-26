@@ -1,6 +1,8 @@
 import express, { Express, Request, Response } from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
+import campaignRoutes from './routes/campaigns'
+import accountRoutes from './routes/accounts'
 
 // Load environment variables
 dotenv.config()
@@ -16,9 +18,27 @@ app.use(cors({
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
+// API Routes
+app.use('/api/campaigns', campaignRoutes)
+app.use('/api/accounts', accountRoutes)
+
 // Health check endpoint
 app.get('/health', (_req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() })
+})
+
+// API Info endpoint
+app.get('/api', (_req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    name: 'Bellfone Dash Backend',
+    version: '0.1.0',
+    endpoints: {
+      campaigns: '/api/campaigns',
+      accounts: '/api/accounts',
+      health: '/health',
+    },
+  })
 })
 
 // 404 handler
