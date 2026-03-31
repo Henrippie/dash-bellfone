@@ -1,7 +1,7 @@
 'use client'
 
 import { DashboardLayout } from '@/components/templates/DashboardLayout'
-import { useMetaCampaigns } from '@/hooks/useMetaData'
+import { useMetaCampaigns, useMetaAccounts } from '@/hooks/useMetaData'
 import { formatCurrency, formatNumber } from '@/lib/utils'
 import { useState } from 'react'
 
@@ -23,7 +23,14 @@ interface Campaign {
 export default function CampaignsPage() {
   const [userName] = useState('John Doe')
   const [searchQuery, setSearchQuery] = useState('')
-  const { campaigns: metaCampaigns, loading } = useMetaCampaigns()
+  const { accounts } = useMetaAccounts()
+
+  // Get the first account (BlessAd/Bellfone)
+  const primaryAccount = accounts && accounts.length > 0 ? accounts[0] : null
+
+  const { campaigns: metaCampaigns, loading } = useMetaCampaigns({
+    accountId: primaryAccount?.accountId,
+  })
 
   // Transform campaigns to match interface
   const campaigns: Campaign[] = metaCampaigns.map((camp: any) => ({

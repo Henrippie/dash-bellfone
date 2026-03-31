@@ -17,7 +17,13 @@ interface MetricCard {
 export default function DashboardPage() {
   const [userName] = useState('John Doe')
   const { accounts, loading: accountsLoading } = useMetaAccounts()
-  const { campaigns, totals, loading: campaignsLoading } = useMetaCampaigns()
+
+  // Get the first account (BlessAd/Bellfone)
+  const primaryAccount = accounts && accounts.length > 0 ? accounts[0] : null
+
+  const { campaigns, totals, loading: campaignsLoading } = useMetaCampaigns({
+    accountId: primaryAccount?.accountId,
+  })
 
   const handleLogout = () => {
     // Logout disabled for now (auth removed)
