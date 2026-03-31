@@ -1,25 +1,22 @@
 'use client'
 
 import { DashboardLayout } from '@/components/templates/DashboardLayout'
-import { Text, Button } from '@/components/atoms'
+import { useMetaCampaigns } from '@/hooks/useMetaData'
+import { formatCurrency, formatNumber } from '@/lib/utils'
 import { useState } from 'react'
 
 export default function AnalyticsPage() {
   const [userName] = useState('John Doe')
   const [dateRange, setDateRange] = useState('last7days')
+  const { campaigns, totals, loading } = useMetaCampaigns()
 
-  const chartData = [
-    { day: 'Mon', spend: 850, conversions: 32, roas: 2.8 },
-    { day: 'Tue', spend: 920, conversions: 38, roas: 3.1 },
-    { day: 'Wed', spend: 780, conversions: 28, roas: 2.9 },
-    { day: 'Thu', spend: 1050, conversions: 45, roas: 3.4 },
-    { day: 'Fri', spend: 1200, conversions: 52, roas: 3.8 },
-    { day: 'Sat', spend: 950, conversions: 42, roas: 3.2 },
-    { day: 'Sun', spend: 800, conversions: 35, roas: 3.1 },
-  ]
-
-  const getMaxValue = () => Math.max(...chartData.map((d) => d.spend))
-  const maxValue = getMaxValue()
+  // Calculate summary metrics from real campaigns
+  const totalSpent = totals?.totalSpent || 0
+  const totalImpressions = campaigns.reduce((sum, c) => sum + (c.impressions || 0), 0)
+  const totalClicks = campaigns.reduce((sum, c) => sum + (c.clicks || 0), 0)
+  const totalConversions = campaigns.reduce((sum, c) => sum + (c.conversions || 0), 0)
+  const avgROAS = campaigns.length > 0 ? campaigns.reduce((sum, c) => sum + (c.roas || 0), 0) / campaigns.length : 0
+  const avgCTR = campaigns.length > 0 ? campaigns.reduce((sum, c) => sum + (c.ctr || 0), 0) / campaigns.length : 0
 
   return (
     <DashboardLayout
@@ -28,216 +25,183 @@ export default function AnalyticsPage() {
     >
       {/* Header */}
       <div className="mb-8">
-        <Text level="h2" className="text-gray-900 mb-2">
-          Analytics & Performance
-        </Text>
-        <Text level="body" className="text-gray-600 mb-6">
-          Detailed insights into your advertising performance
-        </Text>
+        <h1 className="text-3xl font-bold text-[hsl(0_0%_95%)] mb-2" style={{ fontFamily: 'Outfit' }}>
+          Analytics e Desempenho
+        </h1>
+        <p className="text-[hsl(0_0%_70%)] mb-6">
+          Insights detalhados sobre o desempenho de seus anúncios
+        </p>
 
         {/* Date Range Selector */}
         <div className="flex gap-3">
           {[
-            { value: 'last7days', label: 'Last 7 Days' },
-            { value: 'last30days', label: 'Last 30 Days' },
-            { value: 'lastquarter', label: 'Last Quarter' },
+            { value: 'last7days', label: 'Últimos 7 Dias' },
+            { value: 'last30days', label: 'Últimos 30 Dias' },
+            { value: 'lastquarter', label: 'Último Trimestre' },
           ].map((option) => (
-            <Button
+            <button
               key={option.value}
-              variant={dateRange === option.value ? 'primary' : 'secondary'}
-              size="sm"
               onClick={() => setDateRange(option.value)}
+              className="px-4 py-2 rounded-lg text-sm font-medium transition-all"
+              style={{
+                background: dateRange === option.value ? 'hsl(220 90% 55%)' : 'rgba(255, 255, 255, 0.08)',
+                color: 'hsl(0 0% 95%)',
+                border: dateRange === option.value ? 'none' : '1px solid rgba(255, 255, 255, 0.1)',
+              }}
             >
               {option.label}
-            </Button>
+            </button>
           ))}
         </div>
       </div>
 
-      {/* Spend Trend */}
-      <div className="bg-white rounded-lg shadow p-6 border border-gray-200 mb-8">
-        <Text level="h4" className="text-gray-900 mb-4">
-          Daily Spend Trend
-        </Text>
-        <div className="h-64 flex items-end gap-3 mb-4">
-          {chartData.map((data, idx) => (
-            <div key={idx} className="flex-1 flex flex-col items-center gap-2">
-              <div
-                className="w-full bg-blue-600 rounded-t opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
-                style={{ height: `${(data.spend / maxValue) * 240}px` }}
-                title={`$${data.spend}`}
-              />
-              <Text level="small" className="text-gray-600">
-                {data.day}
-              </Text>
-            </div>
-          ))}
+      {/* Key Metrics Summary */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <div className="rounded-xl backdrop-blur-sm border p-6" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+          <p className="text-sm text-[hsl(0_0%_70%)] mb-2">Gasto Total</p>
+          <p className="text-3xl font-bold text-[hsl(0_0%_95%)]">{formatCurrency(totalSpent)}</p>
         </div>
-        <Text level="small" className="text-gray-500">
-          Total Spend: ${chartData.reduce((sum, d) => sum + d.spend, 0).toLocaleString()}
-        </Text>
-      </div>
-
-      {/* Performance Metrics Table */}
-      <div className="bg-white rounded-lg shadow border border-gray-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
-          <Text level="h4" className="text-gray-900">
-            Daily Performance Breakdown
-          </Text>
+        <div className="rounded-xl backdrop-blur-sm border p-6" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+          <p className="text-sm text-[hsl(0_0%_70%)] mb-2">Impressões</p>
+          <p className="text-3xl font-bold text-[hsl(0_0%_95%)]">{formatNumber(totalImpressions)}</p>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-gray-200 bg-gray-50">
-                <th className="px-6 py-4 text-left">
-                  <Text level="label" className="text-gray-700">
-                    Day
-                  </Text>
-                </th>
-                <th className="px-6 py-4 text-right">
-                  <Text level="label" className="text-gray-700">
-                    Spend
-                  </Text>
-                </th>
-                <th className="px-6 py-4 text-right">
-                  <Text level="label" className="text-gray-700">
-                    Conversions
-                  </Text>
-                </th>
-                <th className="px-6 py-4 text-right">
-                  <Text level="label" className="text-gray-700">
-                    Cost per Conversion
-                  </Text>
-                </th>
-                <th className="px-6 py-4 text-right">
-                  <Text level="label" className="text-gray-700">
-                    ROAS
-                  </Text>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {chartData.map((data, idx) => (
-                <tr
-                  key={idx}
-                  className={`border-b border-gray-200 hover:bg-gray-50 ${
-                    idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'
-                  }`}
-                >
-                  <td className="px-6 py-4">
-                    <Text level="body" className="text-gray-900 font-medium">
-                      {data.day}
-                    </Text>
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <Text level="body" className="text-gray-900 font-medium">
-                      ${data.spend.toLocaleString()}
-                    </Text>
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <Text level="body" className="text-gray-900 font-medium">
-                      {data.conversions}
-                    </Text>
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <Text level="body" className="text-gray-900 font-medium">
-                      ${(data.spend / data.conversions).toFixed(2)}
-                    </Text>
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <Text
-                      level="body"
-                      className="text-green-600 font-medium"
-                    >
-                      {data.roas.toFixed(2)}x
-                    </Text>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="rounded-xl backdrop-blur-sm border p-6" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+          <p className="text-sm text-[hsl(0_0%_70%)] mb-2">Conversões</p>
+          <p className="text-3xl font-bold text-[hsl(0_0%_95%)]">{formatNumber(totalConversions)}</p>
+        </div>
+        <div className="rounded-xl backdrop-blur-sm border p-6" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+          <p className="text-sm text-[hsl(0_0%_70%)] mb-2">ROAS Médio</p>
+          <p className="text-3xl font-bold text-[hsl(142_71%_45%)]">{avgROAS.toFixed(2)}x</p>
         </div>
       </div>
 
-      {/* Platform Comparison */}
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
-          <Text level="h4" className="text-gray-900 mb-4">
-            Google Ads Performance
-          </Text>
-          <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <Text level="body" className="text-gray-600">
-                Campaigns
-              </Text>
-              <Text level="h5" className="text-gray-900">
-                12
-              </Text>
-            </div>
-            <div className="flex justify-between items-center">
-              <Text level="body" className="text-gray-600">
-                Total Spend
-              </Text>
-              <Text level="h5" className="text-gray-900">
-                $8,250.50
-              </Text>
-            </div>
-            <div className="flex justify-between items-center">
-              <Text level="body" className="text-gray-600">
-                Conversions
-              </Text>
-              <Text level="h5" className="text-green-600">
-                1,234
-              </Text>
-            </div>
-            <div className="flex justify-between items-center pt-3 border-t border-gray-200">
-              <Text level="body" className="text-gray-600">
-                Avg ROAS
-              </Text>
-              <Text level="h5" className="text-green-600">
-                3.42x
-              </Text>
-            </div>
+      {/* Campaign Performance Table */}
+      <div className="rounded-xl backdrop-blur-sm border overflow-hidden mb-8" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+        <div className="px-6 py-4" style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(255, 255, 255, 0.02)' }}>
+          <h3 className="text-lg font-bold text-[hsl(0_0%_95%)]" style={{ fontFamily: 'Outfit' }}>
+            Análise de Desempenho de Campanhas
+          </h3>
+        </div>
+        {loading ? (
+          <div className="p-8 text-center text-[hsl(0_0%_70%)]">
+            <div className="animate-spin inline-block w-8 h-8 border-4 border-[hsl(220_90%_55%)] border-t-transparent rounded-full mb-4" />
+            <p>Carregando dados de campanhas...</p>
           </div>
-        </div>
+        ) : campaigns.length === 0 ? (
+          <div className="p-8 text-center text-[hsl(0_0%_70%)]">
+            Nenhuma campanha encontrada
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(255, 255, 255, 0.02)' }}>
+                  <th className="px-6 py-4 text-left">
+                    <span className="text-sm font-semibold text-[hsl(0_0%_70%)] uppercase tracking-wide">
+                      Campanha
+                    </span>
+                  </th>
+                  <th className="px-6 py-4 text-right">
+                    <span className="text-sm font-semibold text-[hsl(0_0%_70%)] uppercase tracking-wide">
+                      Gasto
+                    </span>
+                  </th>
+                  <th className="px-6 py-4 text-right">
+                    <span className="text-sm font-semibold text-[hsl(0_0%_70%)] uppercase tracking-wide">
+                      Conversões
+                    </span>
+                  </th>
+                  <th className="px-6 py-4 text-right">
+                    <span className="text-sm font-semibold text-[hsl(0_0%_70%)] uppercase tracking-wide">
+                      CTR
+                    </span>
+                  </th>
+                  <th className="px-6 py-4 text-right">
+                    <span className="text-sm font-semibold text-[hsl(0_0%_70%)] uppercase tracking-wide">
+                      ROAS
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {campaigns.map((campaign: any, idx: number) => (
+                  <tr
+                    key={campaign.id}
+                    style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)', background: idx % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.02)' }}
+                  >
+                    <td className="px-6 py-4">
+                      <span className="text-sm font-medium text-[hsl(0_0%_95%)]">
+                        {campaign.name}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <span className="text-sm font-medium text-[hsl(0_0%_95%)]">
+                        {formatCurrency(campaign.spent || 0)}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <span className="text-sm font-medium text-[hsl(0_0%_95%)]">
+                        {formatNumber(campaign.conversions || 0)}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <span className="text-sm font-medium text-[hsl(0_0%_95%)]">
+                        {(campaign.ctr || 0).toFixed(2)}%
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <span
+                        className="text-sm font-medium"
+                        style={{ color: campaign.roas >= 3 ? 'hsl(142 71% 45%)' : campaign.roas >= 2 ? 'hsl(220 90% 55%)' : 'hsl(45 93% 51%)' }}
+                      >
+                        {(campaign.roas || 0).toFixed(2)}x
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
 
-        <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
-          <Text level="h4" className="text-gray-900 mb-4">
-            Meta Ads Performance
-          </Text>
-          <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <Text level="body" className="text-gray-600">
-                Campaigns
-              </Text>
-              <Text level="h5" className="text-gray-900">
-                8
-              </Text>
-            </div>
-            <div className="flex justify-between items-center">
-              <Text level="body" className="text-gray-600">
-                Total Spend
-              </Text>
-              <Text level="h5" className="text-gray-900">
-                $4,208.00
-              </Text>
-            </div>
-            <div className="flex justify-between items-center">
-              <Text level="body" className="text-gray-600">
-                Conversions
-              </Text>
-              <Text level="h5" className="text-green-600">
-                678
-              </Text>
-            </div>
-            <div className="flex justify-between items-center pt-3 border-t border-gray-200">
-              <Text level="body" className="text-gray-600">
-                Avg ROAS
-              </Text>
-              <Text level="h5" className="text-green-600">
-                2.89x
-              </Text>
-            </div>
+      {/* Meta Ads Summary */}
+      <div className="rounded-xl backdrop-blur-sm border p-6" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)', boxShadow: 'inset 0 1px 1px rgba(255, 255, 255, 0.1)' }}>
+        <h3 className="text-lg font-bold text-[hsl(0_0%_95%)] mb-6" style={{ fontFamily: 'Outfit' }}>
+          Resumo de Desempenho Meta Ads
+        </h3>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div>
+            <p className="text-sm text-[hsl(0_0%_70%)] mb-2">
+              Total de Campanhas
+            </p>
+            <p className="text-2xl font-bold text-[hsl(0_0%_95%)]">
+              {campaigns.length}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-[hsl(0_0%_70%)] mb-2">
+              Total de Cliques
+            </p>
+            <p className="text-2xl font-bold text-[hsl(0_0%_95%)]">
+              {formatNumber(totalClicks)}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-[hsl(0_0%_70%)] mb-2">
+              CTR Médio
+            </p>
+            <p className="text-2xl font-bold text-[hsl(0_0%_95%)]">
+              {avgCTR.toFixed(2)}%
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-[hsl(0_0%_70%)] mb-2">
+              ROAS Médio
+            </p>
+            <p className="text-2xl font-bold" style={{ color: 'hsl(142 71% 45%)' }}>
+              {avgROAS.toFixed(2)}x
+            </p>
           </div>
         </div>
       </div>

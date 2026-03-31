@@ -1,0 +1,295 @@
+================================================================================
+ÍNDICE DE ARQUIVOS - PESQUISA COMPLETA ADS APIS
+================================================================================
+
+LOCALIZAÇÃO: /Users/henrique/bellfone-dash/
+
+ARQUIVOS CRIADOS (6 arquivos, ~102 KB):
+
+1. README_ADS_RESEARCH.md
+   Tamanho: ~7 KB
+   Tipo: Guia de navegação e índice
+   Conteúdo:
+   ├─ Visão geral da pesquisa
+   ├─ Descrição de cada arquivo
+   ├─ Como usar esta pesquisa (4 cenários)
+   ├─ Resumo técnico rápido
+   ├─ Dependências npm
+   ├─ Configuração rápida
+   ├─ Fluxo de implementação
+   ├─ Próximos passos com checklist
+   └─ Documentação oficial com links
+
+2. APIS_RESEARCH.md
+   Tamanho: 29 KB
+   Tipo: Documento de pesquisa detalhada
+   Conteúdo:
+   ├─ Sumário executivo
+   ├─ Seção 1: Google Ads API (completa)
+   │  ├─ Informações gerais
+   │  ├─ Autenticação OAuth2 (fluxo passo-a-passo)
+   │  ├─ Endpoints principais documentados
+   │  ├─ Rate limits e quotas
+   │  ├─ SDK Node.js/TypeScript com exemplos
+   │  └─ Estrutura de dados retornadas
+   ├─ Seção 2: Meta Marketing API (completa)
+   │  ├─ Informações gerais
+   │  ├─ Autenticação OAuth2 (fluxo passo-a-passo)
+   │  ├─ Endpoints principais documentados
+   │  ├─ Rate limits e quotas
+   │  ├─ SDK Node.js/TypeScript com exemplos
+   │  └─ Estrutura de dados retornadas
+   ├─ Seção 3: Comparação lado-a-lado
+   ├─ Seção 4: Exemplos práticos
+   ├─ Seção 5: Instalação e dependências
+   ├─ Seção 6: Documentação oficial com links
+   ├─ Seção 7: Conclusões e recomendações
+   └─ Seção 8: Recursos adicionais
+
+3. ADS_API_EXAMPLES.ts
+   Tamanho: 23 KB
+   Tipo: Código TypeScript pronto para usar
+   Conteúdo:
+   ├─ GoogleAdsClient (classe com 7 métodos)
+   │  ├─ getCampaigns()
+   │  ├─ createCampaign()
+   │  ├─ getCampaignMetrics()
+   │  ├─ updateCampaignStatus()
+   │  ├─ searchCampaigns()
+   │  ├─ getAdGroups()
+   │  └─ refreshAccessToken()
+   ├─ MetaAdsClient (classe com 8 métodos)
+   │  ├─ getCampaigns()
+   │  ├─ createCampaign()
+   │  ├─ getCampaignInsights()
+   │  ├─ updateCampaignStatus()
+   │  ├─ getAdSets()
+   │  ├─ updateCampaignBudget()
+   │  ├─ batchUpdateCampaigns()
+   │  └─ getAdAccounts()
+   ├─ RateLimitHandler (retry automático + rate limiting)
+   ├─ MetricsConsolidator (consolidação multi-plataforma)
+   ├─ Interfaces TypeScript (UnifiedMetrics)
+   ├─ Exemplo de uso completo
+   └─ Exports para uso em outros módulos
+
+4. ADS_API_SETUP_GUIDE.md
+   Tamanho: 12 KB
+   Tipo: Guia de setup passo-a-passo
+   Conteúdo:
+   ├─ Seção 1: Google Ads API Setup (5 partes)
+   │  ├─ Criar projeto Google Cloud
+   │  ├─ Habilitar API
+   │  ├─ Obter Developer Token
+   │  ├─ Configurar OAuth2
+   │  └─ Obter tokens (com curl examples)
+   ├─ Seção 2: Meta Marketing API Setup (4 partes)
+   │  ├─ Criar app Meta
+   │  ├─ Criar Access Token
+   │  ├─ Encontrar Ad Account ID
+   │  └─ .env template
+   ├─ Seção 3: Instalação
+   │  ├─ npm dependencies
+   │  ├─ tsconfig.json
+   │  └─ Estrutura de diretórios
+   ├─ Seção 4: Teste inicial
+   │  ├─ Script de teste completo
+   │  └─ Executar e validar
+   ├─ Seção 5: Troubleshooting
+   │  ├─ Erros comuns Google
+   │  ├─ Erros comuns Meta
+   │  └─ Debug mode
+   ├─ Seção 6: Segurança
+   │  ├─ Gerenciar tokens
+   │  ├─ Renovação automática
+   │  └─ Rate limiting
+   ├─ Seção 7: Próximos passos
+   └─ Seção 8: Recursos adicionais com links
+
+5. ADS_API_QUICK_REFERENCE.md
+   Tamanho: 14 KB
+   Tipo: Referência rápida com exemplos
+   Conteúdo:
+   ├─ Comparação lado-a-lado (autenticação)
+   ├─ Requisições comuns (5 operações CRUD)
+   │  ├─ Listar campanhas (cURL)
+   │  ├─ Criar campanha (cURL)
+   │  ├─ Obter métricas (cURL)
+   │  ├─ Atualizar campanha (cURL)
+   │  └─ Deletar campanha (cURL)
+   ├─ Batch operations patterns
+   ├─ Rate limits (tabelas e estratégias)
+   ├─ Estrutura de respostas JSON
+   ├─ Paginação patterns
+   ├─ Filtros e queries (GAQL, REST)
+   ├─ Cheat sheet - endpoints principais
+   ├─ Decisão: qual API usar quando
+   └─ Exemplo final: métricas consolidadas
+
+6. ADS_RESEARCH_SUMMARY.txt
+   Tamanho: 12 KB
+   Tipo: Resumo executivo em texto puro
+   Conteúdo:
+   ├─ Documento header
+   ├─ Documentos criados (resumo)
+   ├─ Google Ads API - resumo executivo
+   ├─ Meta Marketing API - resumo executivo
+   ├─ Comparação rápida (tabela)
+   ├─ Setup rápido (checklist)
+   ├─ Endpoints críticos
+   ├─ Fontes e documentação oficial
+   ├─ Estrutura de projeto recomendada
+   ├─ Próximos passos (4 fases)
+   ├─ Dicas importantes (10 pontos)
+   ├─ Contato e suporte
+   └─ Documento finalizado
+
+7. FILES_INDEX.txt
+   Tamanho: Este arquivo
+   Tipo: Índice completo de arquivos
+   Conteúdo:
+   ├─ Listagem de todos os arquivos
+   ├─ Descrição detalhada de cada arquivo
+   ├─ Guia de como navegar
+   └─ Sugestões de leitura
+
+================================================================================
+COMO USAR ESTA PESQUISA
+================================================================================
+
+NAVEGAÇÃO RÁPIDA:
+
+┌─────────────────────────┬──────────────────────┬──────────────────────┐
+│ Se você quer...         │ Comece por...        │ Depois consulte...   │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│ Visão geral rápida      │ README_ADS_RESEARCH  │ SUMMARY.txt          │
+│ Começar do zero         │ ADS_API_SETUP_GUIDE  │ ADS_API_EXAMPLES.ts  │
+│ Entender tudo           │ APIS_RESEARCH.md     │ QUICK_REFERENCE.md   │
+│ Referência rápida       │ QUICK_REFERENCE.md   │ EXAMPLES.ts          │
+│ Código pronto pra usar  │ ADS_API_EXAMPLES.ts  │ SETUP_GUIDE.md       │
+└─────────────────────────┴──────────────────────┴──────────────────────┘
+
+ORDEM DE LEITURA RECOMENDADA:
+
+1º - README_ADS_RESEARCH.md (5 min)
+     └─ Entender o que existe e como navegar
+
+2º - ADS_RESEARCH_SUMMARY.txt (10 min)
+     └─ Visão geral executiva completa
+
+3º - ADS_API_QUICK_REFERENCE.md (15 min)
+     └─ Exemplos práticos de requisições
+
+4º - ADS_API_SETUP_GUIDE.md (Conforme necessário)
+     └─ Setup passo-a-passo
+
+5º - APIS_RESEARCH.md (Referência)
+     └─ Consultar quando precise de detalhes
+
+6º - ADS_API_EXAMPLES.ts (Implementação)
+     └─ Copiar e adaptar para seu projeto
+
+================================================================================
+RESUMO DE CONTEÚDO
+================================================================================
+
+GOOGLE ADS API:
+  ✓ v17+ (v16, v15 compatíveis)
+  ✓ Autenticação: OAuth2 + Developer Token
+  ✓ Query Language: GAQL (proprietária)
+  ✓ Rate Limit: QPS + Quota Diária
+  ✓ SDK: REST API com axios (recomendado)
+  ✓ Batch: até 10.000 ops/requisição
+
+META MARKETING API:
+  ✓ v25.0 (latestversion)
+  ✓ Autenticação: OAuth2
+  ✓ Query Language: Graph API / REST
+  ✓ Rate Limit: Sistema de Pontos
+  ✓ SDK: facebook-nodejs-business-sdk (oficial)
+  ✓ Batch: sem limite (async=true)
+
+TOTAL DE INFORMAÇÕES:
+  ✓ 102 KB de conteúdo
+  ✓ 7 arquivos completos
+  ✓ ~50 exemplos de código
+  ✓ ~20 fluxos de autenticação
+  ✓ ~30 endpoints documentados
+  ✓ ~15 padrões de uso
+  ✓ 100% Type-safe (TypeScript)
+
+================================================================================
+DEPENDÊNCIAS
+================================================================================
+
+npm install axios
+npm install facebook-nodejs-business-sdk
+npm install dotenv
+npm install -D typescript @types/node
+
+================================================================================
+GUIA RÁPIDO DE SETUP
+================================================================================
+
+1. Obter credenciais:
+   - Google: Developer Token + OAuth2 credentials
+   - Meta: App ID/Secret + Access Token
+
+2. Configurar .env:
+   GOOGLE_DEVELOPER_ID=xxxxx
+   GOOGLE_CLIENT_ID=xxxxx
+   GOOGLE_CUSTOMER_ID=1234567890
+   META_APP_ID=123456789
+   META_ACCESS_TOKEN=xxxxx
+   META_AD_ACCOUNT_ID=act_1234567890
+
+3. Instalar dependências:
+   npm install (use package.json com deps acima)
+
+4. Copiar código:
+   cp ADS_API_EXAMPLES.ts src/clients/
+   Adaptar para seu projeto
+
+5. Testar:
+   npx ts-node src/test.ts
+   Verificar conexão com ambas APIs
+
+================================================================================
+PRÓXIMOS PASSOS
+================================================================================
+
+[ ] 1. Ler README_ADS_RESEARCH.md
+[ ] 2. Ler ADS_RESEARCH_SUMMARY.txt
+[ ] 3. Seguir ADS_API_SETUP_GUIDE.md
+[ ] 4. Copiar ADS_API_EXAMPLES.ts para seu projeto
+[ ] 5. Testar conexões com ambas APIs
+[ ] 6. Implementar rate limiting
+[ ] 7. Adicionar logging e monitoramento
+[ ] 8. Deploy para produção
+
+================================================================================
+CONTATO
+================================================================================
+
+Google Ads API:
+  • Docs: https://developers.google.com/google-ads/api/docs/start
+  • Forum: https://groups.google.com/g/adwords-api
+
+Meta Marketing API:
+  • Docs: https://developers.facebook.com/docs/marketing-api
+  • Community: https://developers.facebook.com/community
+
+================================================================================
+DOCUMENTO FINAL
+================================================================================
+
+Gerado: 2025-03-27
+Status: ✓ COMPLETO
+Total: 7 arquivos, 102 KB, 100% pronto para implementação
+
+Diretório: /Users/henrique/bellfone-dash/
+Prefixo: ADS_* e APIS_*, README_ADS_*
+
+Próxima ação: Começar com README_ADS_RESEARCH.md
+
+================================================================================

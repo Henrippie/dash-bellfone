@@ -1,78 +1,40 @@
 'use client'
 
 import { DashboardLayout } from '@/components/templates/DashboardLayout'
-import { Text, Button, Badge } from '@/components/atoms'
+import { useMetaAccounts } from '@/hooks/useMetaData'
+import { formatCurrency, formatDate } from '@/lib/utils'
+import { Smartphone } from 'lucide-react'
 import { useState } from 'react'
 
 interface Account {
-  id: number
+  id: string
+  accountId: string
   name: string
-  email: string
-  platform: 'google_ads' | 'meta_ads'
-  status: 'connected' | 'disconnected' | 'pending'
-  campaigns: number
-  monthlySpend: number
-  lastSync: string
+  platform: 'meta_ads'
+  status: string
+  currency: string
+  totalCampaigns: number
+  totalSpent: number
+  lastSyncedAt: string
 }
 
 export default function AccountsPage() {
   const [userName] = useState('John Doe')
+  const { accounts: metaAccounts, loading } = useMetaAccounts()
 
-  const accounts: Account[] = [
-    {
-      id: 1,
-      name: 'Main Google Ads Account',
-      email: 'ads@company.com',
-      platform: 'google_ads',
-      status: 'connected',
-      campaigns: 12,
-      monthlySpend: 8250.5,
-      lastSync: '2 minutes ago',
-    },
-    {
-      id: 2,
-      name: 'Meta Ads - E-commerce',
-      email: 'ecommerce@company.com',
-      platform: 'meta_ads',
-      status: 'connected',
-      campaigns: 8,
-      monthlySpend: 4208.0,
-      lastSync: '5 minutes ago',
-    },
-    {
-      id: 3,
-      name: 'Google Ads - Brand Campaign',
-      email: 'brand@company.com',
-      platform: 'google_ads',
-      status: 'connected',
-      campaigns: 5,
-      monthlySpend: 3100.25,
-      lastSync: '1 hour ago',
-    },
-    {
-      id: 4,
-      name: 'Meta Ads - Testing Account',
-      email: 'test@company.com',
-      platform: 'meta_ads',
-      status: 'pending',
-      campaigns: 0,
-      monthlySpend: 0,
-      lastSync: 'Never',
-    },
-  ]
+  // Transform meta accounts to match interface
+  const accounts: Account[] = metaAccounts.map((acc: any) => ({
+    id: acc.id,
+    accountId: acc.accountId,
+    name: acc.name,
+    platform: 'meta_ads',
+    status: acc.status === '1' ? 'connected' : 'paused',
+    currency: acc.currency,
+    totalCampaigns: acc.totalCampaigns || 0,
+    totalSpent: acc.totalSpent || 0,
+    lastSyncedAt: acc.lastSyncedAt,
+  }))
 
-  const getStatusColor = (status: Account['status']) => {
-    switch (status) {
-      case 'connected':
-        return 'success'
-      case 'disconnected':
-        return 'error'
-      case 'pending':
-        return 'warning'
-      default:
-        return 'neutral'
-    }
-  }
 
   return (
     <DashboardLayout
@@ -82,178 +44,180 @@ export default function AccountsPage() {
       {/* Header */}
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <Text level="h2" className="text-gray-900 mb-2">
-            Connected Accounts
-          </Text>
-          <Text level="body" className="text-gray-600">
-            Manage your Google Ads and Meta Ads account connections
-          </Text>
+          <h1 className="text-3xl font-bold text-[hsl(0_0%_95%)] mb-2" style={{ fontFamily: 'Outfit' }}>
+            Contas Conectadas
+          </h1>
+          <p className="text-[hsl(0_0%_70%)]">
+            Gerencie suas conexões de contas do Google Ads e Meta Ads
+          </p>
         </div>
-        <Button variant="primary">Add New Account</Button>
       </div>
 
       {/* Account Cards Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {accounts.map((account) => (
-          <div
-            key={account.id}
-            className="bg-white rounded-lg shadow border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow"
-          >
-            {/* Header */}
-            <div
-              className={`px-6 py-4 ${
-                account.platform === 'google_ads'
-                  ? 'bg-blue-50 border-b border-blue-200'
-                  : 'bg-purple-50 border-b border-purple-200'
-              }`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">
-                    {account.platform === 'google_ads' ? '🔵' : '📱'}
-                  </span>
-                  <div>
-                    <Text level="h5" className="text-gray-900">
-                      {account.name}
-                    </Text>
-                    <Text level="small" className="text-gray-600">
-                      {account.email}
-                    </Text>
-                  </div>
-                </div>
-                <Badge color={getStatusColor(account.status)}>
-                  {account.status.charAt(0).toUpperCase() +
-                    account.status.slice(1)}
-                </Badge>
-              </div>
-            </div>
-
-            {/* Body */}
-            <div className="px-6 py-4">
-              <div className="space-y-4">
-                {/* Stats Row 1 */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Text level="small" className="text-gray-600 mb-1">
-                      Active Campaigns
-                    </Text>
-                    <Text level="h5" className="text-gray-900">
-                      {account.campaigns}
-                    </Text>
-                  </div>
-                  <div>
-                    <Text level="small" className="text-gray-600 mb-1">
-                      Monthly Spend
-                    </Text>
-                    <Text level="h5" className="text-gray-900">
-                      ${account.monthlySpend.toLocaleString('en-US', {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })}
-                    </Text>
-                  </div>
-                </div>
-
-                {/* Last Sync */}
-                <div className="pt-4 border-t border-gray-200">
-                  <Text level="small" className="text-gray-600 mb-1">
-                    Last Synced
-                  </Text>
-                  <Text level="small" className="text-gray-900 font-medium">
-                    {account.lastSync}
-                  </Text>
-                </div>
-              </div>
-            </div>
-
-            {/* Footer */}
-            <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 flex gap-3">
-              <Button
-                variant="secondary"
-                size="sm"
-                className="flex-1"
-                disabled={account.status !== 'connected'}
-              >
-                View Details
-              </Button>
-              {account.status === 'pending' ? (
-                <Button variant="primary" size="sm" className="flex-1">
-                  Complete Setup
-                </Button>
-              ) : (
-                <Button variant="secondary" size="sm" className="flex-1">
-                  Disconnect
-                </Button>
-              )}
-            </div>
+        {loading ? (
+          // Loading skeleton
+          Array.from({ length: 2 }).map((_, idx) => (
+            <div key={idx} className="h-64 rounded-xl backdrop-blur-sm border animate-pulse" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)' }} />
+          ))
+        ) : accounts.length === 0 ? (
+          <div className="col-span-full p-6 text-center text-[hsl(0_0%_70%)]">
+            Nenhuma conta conectada ainda
           </div>
-        ))}
+        ) : (
+          accounts.map((account) => (
+            <div
+              key={account.id}
+              className="rounded-xl backdrop-blur-sm border transition-all duration-300"
+              style={{
+                background: 'rgba(255, 255, 255, 0.03)',
+                borderColor: 'rgba(255, 255, 255, 0.1)',
+                boxShadow: 'inset 0 1px 1px rgba(255, 255, 255, 0.1)',
+              }}
+            >
+              {/* Header */}
+              <div className="px-6 py-4 border-b" style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-lg" style={{ background: 'rgba(255, 255, 255, 0.05)' }}>
+                      <Smartphone className="w-6 h-6 text-[hsl(220_90%_55%)]" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-[hsl(0_0%_95%)]" style={{ fontFamily: 'Outfit' }}>
+                        {account.name}
+                      </h3>
+                      <p className="text-sm text-[hsl(0_0%_65%)]">
+                        {account.accountId}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold" style={{ background: 'rgba(34, 197, 94, 0.2)', color: 'hsl(142 71% 45%)' }}>
+                    {account.status === 'connected' ? 'Conectada' : 'Pausada'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Body */}
+              <div className="px-6 py-4">
+                <div className="space-y-4">
+                  {/* Stats Row 1 */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <p className="text-sm font-medium text-[hsl(0_0%_70%)] mb-1">
+                        Campanhas Ativas
+                      </p>
+                      <p className="text-2xl font-bold text-[hsl(0_0%_95%)]">
+                        {account.totalCampaigns}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-[hsl(0_0%_70%)] mb-1">
+                        Gasto Total
+                      </p>
+                      <p className="text-2xl font-bold text-[hsl(0_0%_95%)]">
+                        {formatCurrency(account.totalSpent, account.currency)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Last Sync */}
+                  <div className="pt-4" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                    <p className="text-sm font-medium text-[hsl(0_0%_70%)] mb-1">
+                      Última Sincronização
+                    </p>
+                    <p className="text-sm font-semibold text-[hsl(0_0%_95%)]">
+                      {account.lastSyncedAt ? formatDate(new Date(account.lastSyncedAt)) : 'Nunca'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="px-6 py-4 border-t flex gap-3" style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+                <button
+                  className="flex-1 px-4 py-2 rounded-lg text-xs font-medium transition-all"
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.08)',
+                    color: 'hsl(0 0% 95%)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                  }}
+                >
+                  Visualizar Detalhes
+                </button>
+                <button
+                  className="flex-1 px-4 py-2 rounded-lg text-xs font-medium transition-all"
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.08)',
+                    color: 'hsl(0 0% 95%)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                  }}
+                >
+                  Desconectar
+                </button>
+              </div>
+            </div>
+          ))
+        )}
       </div>
 
       {/* Connection Instructions */}
-      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
-        <Text level="h5" className="text-yellow-900 mb-2">
-          💡 Connection Tips
-        </Text>
-        <ul className="space-y-2 text-yellow-800">
+      <div className="rounded-xl backdrop-blur-sm border p-6 mb-8" style={{ borderColor: 'rgba(220, 100, 255, 0.3)', background: 'rgba(255, 255, 255, 0.02)', boxShadow: '0 0 60px rgba(220, 100, 255, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.05)' }}>
+        <h3 className="text-xl font-bold text-[hsl(0_0%_95%)] mb-4" style={{ fontFamily: 'Outfit' }}>
+          💡 Dicas de Conexão
+        </h3>
+        <ul className="space-y-2 text-[hsl(0_0%_70%)]">
           <li className="flex gap-3">
             <span>•</span>
-            <Text level="small">
-              Make sure you have admin access to the accounts you want to connect
-            </Text>
+            <span>
+              Certifique-se de ter acesso de administrador às contas que deseja conectar
+            </span>
           </li>
           <li className="flex gap-3">
             <span>•</span>
-            <Text level="small">
-              OAuth permissions are granted securely through Google and Meta
-            </Text>
+            <span>
+              As permissões OAuth são concedidas com segurança através do Google e Meta
+            </span>
           </li>
           <li className="flex gap-3">
             <span>•</span>
-            <Text level="small">
-              Data syncs automatically every hour - you can manually refresh anytime
-            </Text>
+            <span>
+              Os dados são sincronizados automaticamente a cada hora - você pode atualizar manualmente a qualquer momento
+            </span>
           </li>
           <li className="flex gap-3">
             <span>•</span>
-            <Text level="small">
-              Disconnect accounts at any time from the account details page
-            </Text>
+            <span>
+              Desconecte contas a qualquer momento a partir da página de detalhes da conta
+            </span>
           </li>
         </ul>
       </div>
 
       {/* Summary */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
-          <Text level="small" className="text-gray-600 mb-2">
-            Connected Accounts
-          </Text>
-          <Text level="h3" className="text-green-600">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="rounded-xl backdrop-blur-sm border p-6" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)', boxShadow: 'inset 0 1px 1px rgba(255, 255, 255, 0.1)' }}>
+          <p className="text-sm text-[hsl(0_0%_70%)] mb-2">
+            Contas Conectadas
+          </p>
+          <p className="text-3xl font-bold text-[hsl(142_71%_45%)]">
             {accounts.filter((a) => a.status === 'connected').length}
-          </Text>
+          </p>
         </div>
-        <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
-          <Text level="small" className="text-gray-600 mb-2">
-            Pending Setup
-          </Text>
-          <Text level="h3" className="text-yellow-600">
-            {accounts.filter((a) => a.status === 'pending').length}
-          </Text>
+        <div className="rounded-xl backdrop-blur-sm border p-6" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)', boxShadow: 'inset 0 1px 1px rgba(255, 255, 255, 0.1)' }}>
+          <p className="text-sm text-[hsl(0_0%_70%)] mb-2">
+            Total de Campanhas
+          </p>
+          <p className="text-3xl font-bold text-[hsl(45_93%_51%)]">
+            {accounts.reduce((sum, a) => sum + a.totalCampaigns, 0)}
+          </p>
         </div>
-        <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
-          <Text level="small" className="text-gray-600 mb-2">
-            Total Monthly Spend
-          </Text>
-          <Text level="h3" className="text-blue-600">
-            $
-            {accounts
-              .reduce((sum, a) => sum + a.monthlySpend, 0)
-              .toLocaleString('en-US', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}
-          </Text>
+        <div className="rounded-xl backdrop-blur-sm border p-6" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)', boxShadow: 'inset 0 1px 1px rgba(255, 255, 255, 0.1)' }}>
+          <p className="text-sm text-[hsl(0_0%_70%)] mb-2">
+            Gasto Total
+          </p>
+          <p className="text-3xl font-bold text-[hsl(220_90%_55%)]">
+            {formatCurrency(accounts.reduce((sum, a) => sum + a.totalSpent, 0))}
+          </p>
         </div>
       </div>
     </DashboardLayout>

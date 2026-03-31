@@ -18,7 +18,7 @@ export function DashboardLayout({
   onLogout,
 }: DashboardLayoutProps) {
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen" style={{ background: 'hsl(0 0% 5%)' }}>
       {/* Sidebar */}
       <Sidebar />
 

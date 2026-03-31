@@ -92,7 +92,7 @@ export const accountService = {
     let totalClicks = 0
     let totalConversions = 0
 
-    campaigns.forEach((campaign) => {
+    campaigns.forEach((campaign: any) => {
       if (campaign.metrics.length > 0) {
         const latestMetric = campaign.metrics[0]
         totalSpend += latestMetric.spend

@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model MetaAuthToken {
+  id                    String    @id @default(cuid())
+  accessToken           String    @unique
+  refreshToken          String?
+  expiresAt             DateTime
+  scope                 String    @default("ads_management,ads_read,business_management")
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  metaAdAccounts        MetaAdAccount[]
+
+  @@index([expiresAt])
+}
+
+model MetaAdAccount {
+  id                    String    @id @default(cuid())
+  accountId             String    @unique
+  accountName           String
+  businessAccountId     String
+  tokenId               String
+  authToken             MetaAuthToken @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  currency              String    @default("USD")
+  status                String    @default("active")
+  lastSyncedAt          DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  campaigns             MetaAdCampaign[]
+
+  @@index([tokenId])
+}
+
+model MetaAdCampaign {
+  id                    String    @id @default(cuid())
+  campaignId            String
+  accountId             String
+  name                  String
+  status                String    @default("PAUSED")
+  budget                Float
+  spent                 Float     @default(0)
+  impressions           Int       @default(0)
+  clicks                Int       @default(0)
+  conversions           Int       @default(0)
+  ctr                   Float     @default(0)
+  cpc                   Float     @default(0)
+  cpa                   Float     @default(0)
+  roas                  Float     @default(1)
+  startDate             DateTime
+  endDate               DateTime?
+  metaAdAccount         MetaAdAccount @relation(fields: [accountId], references: [accountId], onDelete: Cascade)
+  lastSyncedAt          DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([campaignId, accountId])
+  @@index([accountId])
+}

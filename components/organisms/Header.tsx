@@ -1,6 +1,5 @@
 'use client'
 
-import { Text } from '@/components/atoms'
 import Link from 'next/link'
 import { useState } from 'react'
 
@@ -20,31 +19,40 @@ export function Header({
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6">
+    <header
+      className="h-16 border-b flex items-center justify-between px-6 backdrop-blur-sm"
+      style={{
+        background: 'rgba(255, 255, 255, 0.02)',
+        borderColor: 'rgba(255, 255, 255, 0.1)',
+      }}
+    >
       {/* Logo + Title */}
       <div className="flex items-center gap-4">
-        <Link href="/" className="flex items-center gap-2 hover:opacity-80">
-          <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-            <Text level="h4" className="text-white">
-              BD
-            </Text>
+        <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <div
+            className="w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold"
+            style={{
+              background: 'linear-gradient(135deg, rgba(220, 130, 255, 0.3), rgba(34, 220, 255, 0.3))',
+              color: 'hsl(0 0% 95%)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+            }}
+          >
+            BD
           </div>
           <div>
-            <Text level="h5" className="text-gray-900">
+            <h3 className="text-sm font-bold text-[hsl(0_0%_95%)]" style={{ fontFamily: 'Outfit' }}>
               Bellfone
-            </Text>
-            <Text level="small" className="text-gray-500">
-              Dashboard
-            </Text>
+            </h3>
+            <p className="text-xs text-[hsl(0_0%_65%)]">Painel</p>
           </div>
         </Link>
       </div>
 
       {/* Title */}
       <div className="flex-1 ml-8">
-        <Text level="h4" className="text-gray-900">
+        <h2 className="text-lg font-bold text-[hsl(0_0%_95%)]" style={{ fontFamily: 'Outfit' }}>
           {title}
-        </Text>
+        </h2>
       </div>
 
       {/* Right Actions */}
@@ -54,18 +62,25 @@ export function Header({
           <div className="relative">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg transition-all hover:scale-105"
+              style={{
+                background: 'rgba(255, 255, 255, 0.05)',
+              }}
             >
-              <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                <Text level="small" className="text-gray-700 font-bold">
-                  {userName.charAt(0).toUpperCase()}
-                </Text>
+              <div
+                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(220, 130, 255, 0.4), rgba(34, 220, 255, 0.4))',
+                  color: 'hsl(0 0% 95%)',
+                }}
+              >
+                {userName.charAt(0).toUpperCase()}
               </div>
-              <Text level="small" className="text-gray-700">
+              <span className="text-sm font-medium text-[hsl(0_0%_95%)]">
                 {userName}
-              </Text>
+              </span>
               <svg
-                className={`w-4 h-4 text-gray-600 transition-transform ${
+                className={`w-4 h-4 text-[hsl(0_0%_50%)] transition-transform ${
                   isMenuOpen ? 'rotate-180' : ''
                 }`}
                 fill="none"
@@ -83,23 +98,32 @@ export function Header({
 
             {/* Dropdown Menu */}
             {isMenuOpen && (
-              <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
-                <div className="p-3 border-b border-gray-200">
-                  <Text level="small" className="text-gray-500">
-                    Logged in as
-                  </Text>
-                  <Text level="h5" className="text-gray-900">
+              <div
+                className="absolute right-0 mt-2 w-48 rounded-xl backdrop-blur-sm border z-50 overflow-hidden"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  borderColor: 'rgba(255, 255, 255, 0.1)',
+                  boxShadow: 'inset 0 1px 1px rgba(255, 255, 255, 0.1)',
+                }}
+              >
+                <div
+                  className="p-3 border-b"
+                  style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}
+                >
+                  <p className="text-xs text-[hsl(0_0%_65%)]">Conectado como</p>
+                  <h4 className="text-sm font-semibold text-[hsl(0_0%_95%)]" style={{ fontFamily: 'Outfit' }}>
                     {userName}
-                  </Text>
+                  </h4>
                 </div>
                 <button
                   onClick={() => {
                     setIsMenuOpen(false)
                     onLogout?.()
                   }}
-                  className="w-full text-left px-4 py-3 text-red-600 hover:bg-red-50 transition-colors text-sm font-medium"
+                  className="w-full text-left px-4 py-3 transition-colors text-sm font-medium"
+                  style={{ color: 'hsl(0 65% 45%)' }}
                 >
-                  Logout
+                  Sair
                 </button>
               </div>
             )}

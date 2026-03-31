@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" style={{ backgroundColor: 'hsl(0 0% 5%)', color: 'hsl(0 0% 95%)' }}>
       <body>{children}</body>
     </html>
   )
