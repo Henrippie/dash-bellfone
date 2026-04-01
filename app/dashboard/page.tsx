@@ -1,10 +1,10 @@
 'use client'
 
 import { DashboardLayout } from '@/components/templates/DashboardLayout'
-import { useMetaAccounts, useMetaCampaigns } from '@/hooks/useMetaData'
+import { useMetaCampaigns } from '@/hooks/useMetaData'
 import { formatCurrency, formatNumber } from '@/lib/utils'
 import { useState } from 'react'
-import { Banknote, Eye, Zap, CheckCircle2, Smartphone, AlertCircle, RefreshCw } from 'lucide-react'
+import { Banknote, Eye, Zap, CheckCircle2, AlertCircle } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 interface MetricCard {
@@ -16,12 +16,11 @@ interface MetricCard {
 
 export default function DashboardPage() {
   const [userName] = useState('John Doe')
-  const { accounts, loading: accountsLoading } = useMetaAccounts()
 
   // Use the specific Bellfone account ID
   const BELLFONE_ACCOUNT_ID = 'act_572522605053173'
 
-  const { campaigns, totals, loading: campaignsLoading } = useMetaCampaigns({
+  const { campaigns, totals, loading } = useMetaCampaigns({
     accountId: BELLFONE_ACCOUNT_ID,
   })
 
@@ -29,8 +28,6 @@ export default function DashboardPage() {
     // Logout disabled for now (auth removed)
     alert('Logout temporarily disabled')
   }
-
-  const loading = accountsLoading || campaignsLoading
 
   // Calculate metrics from real data
   const totalSpent = totals?.totalSpent || 0
@@ -151,107 +148,6 @@ export default function DashboardPage() {
           ))
         )}
       </div>
-
-      {/* Connected Accounts */}
-      <motion.div
-        className="mb-12"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-      >
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-[hsl(0_0%_95%)]" style={{ fontFamily: 'Outfit' }}>
-            Contas Conectadas
-          </h2>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-            className="px-6 py-2 rounded-full uppercase tracking-wider text-sm font-semibold transition-all flex items-center gap-2"
-            style={{
-              background: 'rgba(255, 255, 255, 0.05)',
-              color: 'hsl(0 0% 95%)',
-              backdropFilter: 'blur(50px)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-            }}
-          >
-            <RefreshCw size={16} />
-            Atualizar Dados
-          </motion.button>
-        </div>
-
-        <div className="grid gap-4">
-          {loading ? (
-            // Loading skeleton
-            Array.from({ length: 2 }).map((_, idx) => (
-              <div key={idx} className="h-24 rounded-xl backdrop-blur-sm border animate-pulse" style={{ background: 'rgba(255, 255, 255, 0.03)', borderColor: 'rgba(255, 255, 255, 0.1)' }} />
-            ))
-          ) : accounts.length === 0 ? (
-            <div className="p-6 text-center text-[hsl(0_0%_70%)]">
-              Nenhuma conta conectada ainda
-            </div>
-          ) : (
-            accounts.map((account: any, idx: number) => (
-              <motion.div
-                key={account.id}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.3 + idx * 0.1 }}
-                className="group"
-              >
-                <div
-                  className="p-6 rounded-xl backdrop-blur-sm border transition-all duration-300 hover:scale-[1.02]"
-                  style={{
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    borderColor: 'rgba(255, 255, 255, 0.1)',
-                    boxShadow: 'inset 0 1px 1px rgba(255, 255, 255, 0.1)',
-                  }}
-                >
-                  <div
-                    className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"
-                    style={{
-                      background: 'radial-gradient(circle, rgba(220, 100, 255, 0.08), transparent 70%)',
-                    }}
-                  />
-
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-4 mb-2">
-                        <div className="p-2 rounded-lg" style={{ background: 'rgba(255, 255, 255, 0.05)' }}>
-                          <Smartphone className="w-6 h-6 text-[hsl(220_90%_55%)]" />
-                        </div>
-                        <div>
-                          <h3 className="text-lg font-semibold text-[hsl(0_0%_95%)]" style={{ fontFamily: 'Outfit' }}>
-                            {account.name}
-                          </h3>
-                          <p className="text-sm text-[hsl(0_0%_70%)]">
-                            {account.totalCampaigns} campanhas ativas • {formatCurrency(account.totalSpent)}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold" style={{ background: 'rgba(34, 197, 94, 0.2)', color: 'hsl(142 71% 45%)' }}>
-                        {account.status === '1' ? 'Ativa' : 'Pausada'}
-                      </span>
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        className="px-4 py-2 rounded-lg text-xs font-medium transition-all"
-                        style={{
-                          background: 'rgba(255, 255, 255, 0.08)',
-                          color: 'hsl(0 0% 95%)',
-                          border: '1px solid rgba(255, 255, 255, 0.1)',
-                        }}
-                      >
-                        Visualizar
-                      </motion.button>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))
-          )}
-        </div>
-      </motion.div>
 
       {/* Aurora Background Effect */}
       <motion.div
