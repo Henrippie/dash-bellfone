@@ -18,11 +18,11 @@ export default function DashboardPage() {
   const [userName] = useState('John Doe')
   const { accounts, loading: accountsLoading } = useMetaAccounts()
 
-  // Get the first account (BlessAd/Bellfone)
-  const primaryAccount = accounts && accounts.length > 0 ? accounts[0] : null
+  // Use the specific Bellfone account ID
+  const BELLFONE_ACCOUNT_ID = '572522605053173'
 
   const { campaigns, totals, loading: campaignsLoading } = useMetaCampaigns({
-    accountId: primaryAccount?.accountId,
+    accountId: BELLFONE_ACCOUNT_ID,
   })
 
   const handleLogout = () => {
