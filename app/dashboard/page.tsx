@@ -19,7 +19,7 @@ export default function DashboardPage() {
   const { accounts, loading: accountsLoading } = useMetaAccounts()
 
   // Use the specific Bellfone account ID
-  const BELLFONE_ACCOUNT_ID = '572522605053173'
+  const BELLFONE_ACCOUNT_ID = 'act_572522605053173'
 
   const { campaigns, totals, loading: campaignsLoading } = useMetaCampaigns({
     accountId: BELLFONE_ACCOUNT_ID,

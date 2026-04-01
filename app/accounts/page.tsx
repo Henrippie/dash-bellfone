@@ -22,18 +22,23 @@ export default function AccountsPage() {
   const [userName] = useState('John Doe')
   const { accounts: metaAccounts, loading } = useMetaAccounts()
 
-  // Transform meta accounts to match interface
-  const accounts: Account[] = metaAccounts.map((acc: any) => ({
-    id: acc.id,
-    accountId: acc.accountId,
-    name: acc.name,
-    platform: 'meta_ads',
-    status: acc.status === '1' ? 'connected' : 'paused',
-    currency: acc.currency,
-    totalCampaigns: acc.totalCampaigns || 0,
-    totalSpent: acc.totalSpent || 0,
-    lastSyncedAt: acc.lastSyncedAt,
-  }))
+  // Use the specific Bellfone account ID
+  const BELLFONE_ACCOUNT_ID = 'act_572522605053173'
+
+  // Transform meta accounts to match interface and filter to Bellfone only
+  const accounts: Account[] = metaAccounts
+    .filter((acc: any) => acc.accountId === BELLFONE_ACCOUNT_ID)
+    .map((acc: any) => ({
+      id: acc.id,
+      accountId: acc.accountId,
+      name: acc.name,
+      platform: 'meta_ads',
+      status: acc.status === '1' ? 'connected' : 'paused',
+      currency: acc.currency,
+      totalCampaigns: acc.totalCampaigns || 0,
+      totalSpent: acc.totalSpent || 0,
+      lastSyncedAt: acc.lastSyncedAt,
+    }))
 
 
   return (

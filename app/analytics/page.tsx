@@ -8,7 +8,13 @@ import { useState } from 'react'
 export default function AnalyticsPage() {
   const [userName] = useState('John Doe')
   const [dateRange, setDateRange] = useState('last7days')
-  const { campaigns, totals, loading } = useMetaCampaigns()
+
+  // Use the specific Bellfone account ID
+  const BELLFONE_ACCOUNT_ID = 'act_572522605053173'
+
+  const { campaigns, totals, loading } = useMetaCampaigns({
+    accountId: BELLFONE_ACCOUNT_ID,
+  })
 
   // Calculate summary metrics from real campaigns
   const totalSpent = totals?.totalSpent || 0

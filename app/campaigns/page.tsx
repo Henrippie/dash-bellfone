@@ -25,7 +25,7 @@ export default function CampaignsPage() {
   const [searchQuery, setSearchQuery] = useState('')
 
   // Use the specific Bellfone account ID
-  const BELLFONE_ACCOUNT_ID = '572522605053173'
+  const BELLFONE_ACCOUNT_ID = 'act_572522605053173'
 
   const { campaigns: metaCampaigns, loading } = useMetaCampaigns({
     accountId: BELLFONE_ACCOUNT_ID,
